@@ -1,0 +1,235 @@
+# ÇALIŞAN SÜRÜM (TEK DOSYA)
+
+Bunu direkt `index.html` diye kaydet.
+
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Özür Dilerim</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+      background:black;
+      color:white;
+      height:100vh;
+    }
+
+    video{
+      position:fixed;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:0.35;
+      z-index:-2;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      z-index:-1;
+    }
+
+    .container{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      flex-direction:column;
+      animation:fade 2s ease;
+    }
+
+    h1{
+      font-size:80px;
+      margin-bottom:25px;
+      background:linear-gradient(90deg,#ff4d8d,#ffffff,#ff4d8d);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 30px rgba(255,0,100,0.4);
+    }
+
+    p{
+      max-width:800px;
+      font-size:24px;
+      line-height:1.7;
+      color:#ddd;
+      margin-bottom:50px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    button{
+      border:none;
+      padding:20px 40px;
+      border-radius:999px;
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    #yes{
+      background:linear-gradient(45deg,#ff2d75,#ff5f5f);
+      color:white;
+      box-shadow:0 0 35px rgba(255,0,100,0.5);
+    }
+
+    #yes:hover{
+      transform:scale(1.1);
+    }
+
+    #no{
+      background:rgba(255,255,255,0.1);
+      color:white;
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+      position:relative;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff4d8d;
+      animation:fall linear forwards;
+      pointer-events:none;
+    }
+
+    @keyframes fall{
+      from{
+        transform:translateY(-100px);
+        opacity:1;
+      }
+      to{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <video autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-clouds-and-sunset-1564841881368?download=1080p" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h1>Özür Dilerim...</h1>
+
+    <p>
+      Seni kırdığım için gerçekten çok üzgünüm.
+      <br>
+      Seni üzmek istediğim son kişi sensin.
+      <br><br>
+      Bu siteyi sırf seni gülümsetebilmek için yaptım ❤️
+    </p>
+
+    <div class="buttons">
+      <button id="yes">Evet ❤️</button>
+      <button id="no">Hayır 😒</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 200);
+      const y = Math.random() * (window.innerHeight - 100);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    document.getElementById("yes").addEventListener("click", () => {
+      document.body.innerHTML = `
+      <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:black;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding:20px;
+      ">
+
+      <h1 style="font-size:90px;color:#ff4d8d;">❤️</h1>
+
+      <h2 style="font-size:60px;margin-bottom:20px;">
+      TEŞEKKÜR EDERİM
+      </h2>
+
+      <p style="font-size:28px;color:#ddd;line-height:1.8;max-width:800px;">
+      Sana bir şans daha verdiğin için...
+      <br>
+      Seni tekrar üzmemek için elimden geleni yapacağım.
+      </p>
+
+      </div>
+      `;
+    });
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      },5000);
+    }
+
+    setInterval(createHeart,300);
+  </script>
+
+</body>
+</html>
+```
+
+## NASIL AÇILIR
+
+1. Not Defteri aç
+2. Kodu yapıştır
+3. Farklı kaydet
+4. Dosya adı → `index.html`
+5. Dosya türü → `Tüm Dosyalar`
+6. Kaydet
+7. Çift tıkla aç
